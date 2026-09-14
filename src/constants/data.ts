@@ -51,6 +51,16 @@ export const techIcons = [
 
 export const projects = [
 	{
+		title: "Music-space-v2",
+		tech: "Vue · TypeScript · Django",
+		description:
+			"Full-stack music discovery app with Spotify integration, search, favorites, authentication and responsive UI",
+		image: "/projects/music-space.png",
+		liveUrl: null,
+		githubUrl: "https://github.com/olyflower/music-space-v2",
+		commercial: false,
+	},
+	{
 		title: "Job Match Agent",
 		tech: "Python · CrewAI",
 		description:
