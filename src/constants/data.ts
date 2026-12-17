@@ -1,138 +1,76 @@
-import { Globe, Layers, Palette, Server } from "lucide-react";
+export type ProjectTag = "Live" | "AI" | "Learning";
 
-import { Briefcase, Code2, Wrench } from "lucide-react";
-import {
-	SiDjango,
-	SiDocker,
-	SiJavascript,
-	SiNextdotjs,
-	SiPostgresql,
-	SiPostman,
-	SiPrisma,
-	SiPython,
-	SiReact,
-	SiTailwindcss,
-	SiTypescript,
-	SiVite,
-} from "react-icons/si";
+export type Project = {
+	title: string;
+	tech: string;
+	description: string;
+	image: string;
+	liveUrl: string | null;
+	githubUrl: string | null;
+	tag: ProjectTag;
+	featured?: boolean;
+};
 
-export const featureCards = [
+export const projects: Project[] = [
 	{
-		Icon: Code2,
-		title: "Languages & Styling",
-		description: "Python, JavaScript, TypeScript, HTML, CSS, Tailwind",
-	},
-	{
-		Icon: Briefcase,
-		title: "Backend & Databases",
-		description: "Django, DRF, PostgreSQL, Prisma, pgvector",
-	},
-	{
-		Icon: Wrench,
-		title: "DevOps & Tools",
-		description: "Docker, Postman",
-	},
-];
-
-export const techIcons = [
-	{ Icon: SiPython, label: "Python", color: "#3776AB" },
-	{ Icon: SiJavascript, label: "JavaScript", color: "#F7DF1E" },
-	{ Icon: SiTypescript, label: "TypeScript", color: "#3178C6" },
-	{ Icon: SiDjango, label: "Django", color: "var(--tech-django)" },
-	{ Icon: SiPostgresql, label: "PostgreSQL", color: "#4169E1" },
-	{ Icon: SiPrisma, label: "Prisma", color: "var(--tech-prisma)" },
-	{ Icon: SiReact, label: "React", color: "#61DAFB" },
-	{ Icon: SiNextdotjs, label: "Next.js", color: null },
-	{ Icon: SiTailwindcss, label: "Tailwind CSS", color: "#06B6D4" },
-	{ Icon: SiVite, label: "Vite", color: "#646CFF" },
-	{ Icon: SiDocker, label: "Docker", color: "#2496ED" },
-	{ Icon: SiPostman, label: "Postman", color: "#FF6C37" },
-];
-
-export const projects = [
-	{
-		title: "Music-space-v2",
-		tech: "Vue · TypeScript · Django",
+		title: "Akkarga Plus",
+		tech: "Django · React · Render",
 		description:
-			"Full-stack music discovery app with Spotify integration, search, favorites, authentication and responsive UI",
-		image: "/projects/music-space.png",
-		liveUrl: null,
-		githubUrl: "https://github.com/olyflower/music-space-v2",
-		commercial: false,
-	},
-	{
-		title: "Job Match Agent",
-		tech: "Python · CrewAI",
-		description:
-			"Multi-agent AI app that evaluates resume-to-job match using local LLM (Ollama) + GitHub analysis",
-		image: "/projects/job-agent.png",
-		liveUrl: null,
-		githubUrl: "https://github.com/olyflower/job-agent",
-		commercial: false,
-	},
-	{
-		title: "Adaptive Travel Guide",
-		tech: "Django · React",
-		description:
-			"AI-powered travel recommendation app with personalized suggestions based on user profile, vector search via pgvector",
-		image: "/projects/adaptive-travel-guide.webp",
-		liveUrl: "https://adaptive-travel-guide.vercel.app",
-		githubUrl: "https://github.com/olyflower/adaptive-travel-guide",
-		commercial: false,
-	},
-	{
-		title: "Yastreb Team",
-		tech: "Next.js",
-		description: "Website for a sports club",
-		image: "/projects/talon-run-club.png",
-		liveUrl: "https://talon-run-club.vercel.app",
-		githubUrl: "https://github.com/olyflower/talon-run-club",
-		commercial: false,
-	},
-	{
-		title: "Akkarga",
-		tech: "Django · React",
-		description: "Commercial business website",
+			"Website for a local food business, live at akkarga.com.ua. Built and deployed end to end — frontend, backend, contact form with email delivery, privacy policy and corporate mail.",
 		image: "/projects/akkarga.webp",
 		liveUrl: "https://akkarga.com.ua",
 		githubUrl: null,
-		commercial: true,
+		tag: "Live",
+		featured: true,
+	},
+	{
+		title: "Adaptive Travel Guide",
+		tech: "Django · DRF · React · TypeScript · pgvector",
+		description:
+			"Full-stack travel platform with AI recommendations (Sentence Transformers + pgvector), JWT and Google OAuth sign-in, and UA/EN interface.",
+		image: "/projects/adaptive-travel-guide.webp",
+		liveUrl: "https://adaptive-travel-guide.vercel.app",
+		githubUrl: "https://github.com/olyflower/adaptive-travel-guide",
+		tag: "AI",
+	},
+	{
+		title: "Job Match Agent",
+		tech: "Python · CrewAI · Ollama",
+		description:
+			"Multi-agent app that scores how well a resume fits a job post, using a local LLM plus analysis of the candidate's GitHub.",
+		image: "/projects/job-agent.png",
+		liveUrl: null,
+		githubUrl: "https://github.com/olyflower/job-agent",
+		tag: "AI",
 	},
 	{
 		title: "Coffee Recipes",
-		tech: "Next.js · Prisma",
+		tech: "Next.js · TypeScript · Prisma · PostgreSQL",
 		description:
-			"Educational app for creating and browsing coffee recipes, with admin editing, S3 image uploads, Google auth, dark/light mode",
+			"Recipe app with Google sign-in, full CRUD, role-based access for admins, S3 image uploads and dark/light mode.",
 		image: "/projects/coffee-recipes.webp",
 		liveUrl: "https://coffee-recipes-nextjs.vercel.app",
 		githubUrl: "https://github.com/olyflower/coffee-recipes-nextjs",
-		commercial: false,
-	},
-];
-
-export const services = [
-	{
-		Icon: Globe,
-		title: "Frontend Development",
-		description:
-			"Building responsive, pixel-perfect interfaces with React, Next.js, and TypeScript, styled with Tailwind CSS",
+		tag: "Learning",
 	},
 	{
-		Icon: Server,
-		title: "Backend Development",
+		title: "Talon Run Club",
+		tech: "Next.js",
 		description:
-			"Designing and building REST APIs with Django and Django REST Framework, backed by PostgreSQL",
+			"Website for a running club — bold dark design, mobile-first.",
+		image: "/projects/talon-run-club.png",
+		liveUrl: "https://talon-run-club.vercel.app",
+		githubUrl: "https://github.com/olyflower/talon-run-club",
+		tag: "Learning",
 	},
 	{
-		Icon: Layers,
-		title: "Full-Stack Projects",
+		title: "Music Space",
+		tech: "Vue · TypeScript · Django",
 		description:
-			"Delivering complete, end-to-end applications — from database design to deployed frontend, including auth and third-party integrations",
-	},
-	{
-		Icon: Palette,
-		title: "UI Implementation",
-		description:
-			"Building clean, accessible interfaces with attention to detail — from layout to interaction, across all screen sizes",
+			"Music discovery app with Spotify integration, search, favourites and authentication.",
+		image: "/projects/music-space.png",
+		liveUrl: null,
+		githubUrl: "https://github.com/olyflower/music-space-v2",
+		tag: "Learning",
 	},
 ];

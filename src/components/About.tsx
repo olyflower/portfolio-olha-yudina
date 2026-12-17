@@ -1,120 +1,150 @@
-import { featureCards, techIcons } from "@/constants/data";
+const experience = [
+	{
+		period: "Sep 2025 — Feb 2026",
+		title: "Freelance · Akkarga Plus",
+		text: "Built and deployed a website for a local business — frontend and backend. Live at akkarga.com.ua.",
+	},
+	{
+		period: "Sep 2024 — Mar 2025",
+		title: "Team Challenge",
+		text: "Frontend features in React and TypeScript, teamwork through Git.",
+	},
+	{
+		period: "2002 — 2014",
+		title: "Economic Analyst",
+		text: "Regional Tax Administration, Odesa region.",
+	},
+];
+
+const education = [
+	"BSc Software Engineering — Odesa National Polytechnic University",
+	"MSc Management — Odesa National Polytechnic University",
+	"Agentic Modernization: Intelligence Engineer — SoftServe Academy (2026)",
+	"Python Pro, React, Node.js, QA API Testing — Hillel IT School",
+	"Google AI — Google",
+];
+
+const skills = [
+	{
+		group: "Frontend",
+		items: [
+			"React",
+			"Next.js",
+			"TypeScript",
+			"JavaScript",
+			"HTML5",
+			"CSS3",
+			"Tailwind CSS",
+		],
+	},
+	{
+		group: "Backend",
+		items: ["Python", "Django", "DRF", "Node.js", "PostgreSQL", "Prisma"],
+	},
+	{
+		group: "AI",
+		items: ["Sentence Transformers", "pgvector", "Ollama", "CrewAI"],
+	},
+	{
+		group: "Tools",
+		items: ["Git", "Docker", "Postman", "Vite", "Render", "Vercel"],
+	},
+];
+
+const card = "rounded-[28px] border-2 border-ink shadow-brutal-lg";
 
 export default function About() {
 	return (
-		<section id="about" className="mx-auto max-w-7xl px-6 py-16 md:py-24">
-			<div className="text-center">
-				<span className="text-sm font-medium uppercase tracking-wider text-accent">
-					Get to know me
-				</span>
-
-				<h2 className="mt-4 text-3xl md:text-4xl font-bold leading-tight text-foreground">
-					About Me
+		<section
+			id="about"
+			className="mx-auto grid max-w-6xl grid-cols-1 gap-7 px-6 py-20 md:px-8 lg:grid-cols-3"
+		>
+			{/* Bio */}
+			<div
+				className={`${card} bg-accent p-8 text-white md:p-11 lg:col-span-2`}
+			>
+				<h2 className="font-heading text-5xl font-extrabold tracking-[-0.04em] md:text-6xl">
+					About me
 				</h2>
-
-				<p className="mx-auto mt-4 max-w-xl text-base text-muted sm:text-lg">
-					Here&apos;s a closer look at my toolkit and what I&apos;ve
-					built with it. This is a mix of what I studied and what I
-					picked up building real projects along the way — and
-					I&apos;m always adding to it, including more of the AI/ML
-					space.
+				<p className="mt-5 text-lg leading-relaxed md:text-xl">
+					Software engineer building full-stack web apps with Python,
+					Django, React and Next.js — from responsive interfaces and
+					REST APIs to authentication and AI-powered features.
+				</p>
+				<p className="mt-4 text-lg leading-relaxed md:text-xl">
+					Before tech I spent 12 years as an economic analyst, so
+					I&apos;m used to working with data, deadlines and real
+					business needs. I work well both independently and in a
+					team.
 				</p>
 			</div>
 
-			<div className="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-2">
-				<div className="flex flex-col gap-4">
-					{featureCards.map(({ Icon, title, description }) => (
-						<div
-							key={title}
-							className="rounded-2xl border border-border p-6 shadow-sm transition hover:border-accent hover:bg-muted-bg hover:shadow-lg"
-						>
-							<Icon size={28} className="text-accent" />
+			{/* Experience */}
+			<div className={`${card} flex flex-col gap-6 bg-surface p-8`}>
+				<h3 className="font-heading text-2xl font-extrabold tracking-[-0.03em] text-foreground">
+					Experience
+				</h3>
+				{experience.map((item) => (
+					<div key={item.title}>
+						<p className="text-sm font-bold text-accent">
+							{item.period}
+						</p>
+						<p className="mt-1 text-lg font-bold text-foreground">
+							{item.title}
+						</p>
+						<p className="mt-1 text-foreground">{item.text}</p>
+					</div>
+				))}
+			</div>
 
-							<h3 className="mt-4 font-semibold text-foreground lg:text-lg">
-								{title}
-							</h3>
-
-							<p className="mt-3 text-base text-muted lg:text-lg">
-								{description}
+			{/* Skills */}
+			<div className={`${card} bg-surface p-8 md:p-10 lg:col-span-2`}>
+				<h3 className="font-heading text-3xl font-extrabold tracking-[-0.03em] text-foreground">
+					Toolkit
+				</h3>
+				<div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+					{skills.map(({ group, items }) => (
+						<div key={group}>
+							<p className="text-sm font-bold text-muted">
+								{group}
 							</p>
+							<ul className="mt-3 flex flex-wrap gap-2">
+								{items.map((item) => (
+									<li
+										key={item}
+										className="rounded-full border-2 border-ink bg-background px-3 py-1 text-sm font-bold text-foreground"
+									>
+										{item}
+									</li>
+								))}
+							</ul>
 						</div>
 					))}
 				</div>
+			</div>
+
+			{/* Education and languages */}
+			<div className={`${card} flex flex-col gap-6 bg-peach p-8`}>
+				<div>
+					<h3 className="font-heading text-2xl font-extrabold tracking-[-0.03em] text-foreground">
+						Education
+					</h3>
+					<ul className="mt-4 flex flex-col gap-3">
+						{education.map((item) => (
+							<li key={item} className="text-foreground">
+								{item}
+							</li>
+						))}
+					</ul>
+				</div>
 
 				<div>
-					<span className="text-lg font-medium text-foreground">
-						Tools I use:
-					</span>
-
-					{/* Mobile / tablet */}
-					<div className="mt-4 flex flex-wrap gap-4 lg:hidden">
-						{techIcons.map(({ Icon, label, color }) => (
-							<div
-								key={label}
-								title={label}
-								className="flex h-16 w-16 items-center justify-center rounded-xl border border-border shadow-sm
-												   transition hover:border-accent hover:shadow-md"
-							>
-								<Icon
-									size={28}
-									className={
-										color ? undefined : "text-foreground"
-									}
-									style={color ? { color } : undefined}
-								/>
-							</div>
-						))}
-					</div>
-
-					{/* Desktop: orbit animation */}
-					<div
-						className="orbit-group relative mx-auto mt-8 hidden h-104 w-104 [--orbit-radius:175px]
-					lg:block xl:h-120 xl:w-120 xl:[--orbit-radius:190px]"
-					>
-						<div className="orbit-ring absolute inset-0">
-							{techIcons.map(({ Icon, label, color }, index) => {
-								const angle = (360 / techIcons.length) * index;
-
-								return (
-									<div
-										key={label}
-										title={label}
-										className="absolute left-1/2 top-1/2"
-										style={{
-											transform: `translate(-50%, -50%) rotate(${angle}deg) translateX(var(--orbit-radius)) 
-											rotate(${-angle}deg)`,
-										}}
-									>
-										<div
-											className="orbit-icon flex h-16 w-16 items-center justify-center rounded-xl border
-										border-border bg-background transition hover:border-accent"
-										>
-											<Icon
-												size={30}
-												className={
-													color
-														? undefined
-														: "text-foreground"
-												}
-												style={
-													color
-														? { color }
-														: undefined
-												}
-											/>
-										</div>
-									</div>
-								);
-							})}
-						</div>
-
-						<div
-							className="absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center 
-						justify-center rounded-full bg-accent/10 text-sm font-medium text-accent"
-						>
-							Tools
-						</div>
-					</div>
+					<h3 className="font-heading text-2xl font-extrabold tracking-[-0.03em] text-foreground">
+						Languages
+					</h3>
+					<p className="mt-3 text-foreground">
+						Ukrainian — native · English — B1
+					</p>
 				</div>
 			</div>
 		</section>

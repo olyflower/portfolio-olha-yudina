@@ -6,26 +6,40 @@ export function useActiveSection(ids: string[]) {
 	const [activeId, setActiveId] = useState<string | null>(null);
 
 	useEffect(() => {
-		const sections = ids
-			.map((id) => document.getElementById(id))
-			.filter((el): el is HTMLElement => el !== null);
+		const update = () => {
+			const line = window.innerHeight * 0.4;
+			let current: string | null = null;
 
-		if (sections.length === 0) return;
+			for (const id of ids) {
+				const section = document.getElementById(id);
+				if (!section) continue;
 
-		const observer = new IntersectionObserver(
-			(entries) => {
-				entries.forEach((entry) => {
-					if (entry.isIntersecting) {
-						setActiveId(entry.target.id);
-					}
-				});
-			},
-			{ rootMargin: "-45% 0px -50% 0px", threshold: 0 },
-		);
+				const { top, bottom } = section.getBoundingClientRect();
+				if (top <= line && bottom > line) {
+					current = id;
+				}
+			}
 
-		sections.forEach((section) => observer.observe(section));
+			const atBottom =
+				window.innerHeight + window.scrollY >=
+				document.documentElement.scrollHeight - 2;
+			if (atBottom) {
+				current = ids[ids.length - 1];
+			}
 
-		return () => observer.disconnect();
+			setActiveId(current);
+		};
+
+		const frame = requestAnimationFrame(update);
+
+		window.addEventListener("scroll", update, { passive: true });
+		window.addEventListener("resize", update);
+
+		return () => {
+			cancelAnimationFrame(frame);
+			window.removeEventListener("scroll", update);
+			window.removeEventListener("resize", update);
+		};
 	}, [ids]);
 
 	return activeId;

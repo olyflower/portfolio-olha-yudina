@@ -1,93 +1,138 @@
 import Image from "next/image";
-import { projects } from "@/constants/data";
+import { projects, type Project, type ProjectTag } from "@/constants/data";
+
+const press =
+	"shadow-brutal-sm transition hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none";
+
+const cardBg: Record<ProjectTag, string> = {
+	Live: "bg-surface",
+	AI: "bg-sky",
+	Learning: "bg-peach",
+};
+
+const linkClass =
+	"underline decoration-2 underline-offset-4 transition hover:text-accent";
+
+function ProjectLinks({ project }: { project: Project }) {
+	return (
+		<div className="flex flex-wrap gap-5 font-bold text-foreground">
+			{project.liveUrl && (
+				<a
+					href={project.liveUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					className={linkClass}
+				>
+					Live ↗
+				</a>
+			)}
+			{project.githubUrl && (
+				<a
+					href={project.githubUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					className={linkClass}
+				>
+					Code ↗
+				</a>
+			)}
+		</div>
+	);
+}
 
 export default function Projects() {
+	const featured = projects.find((project) => project.featured);
+	const rest = projects.filter((project) => !project.featured);
+
 	return (
 		<section
 			id="projects"
-			className="mx-auto max-w-7xl px-6 py-16 md:py-24"
+			className="mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-28"
 		>
-			<div className="mx-auto max-w-2xl text-center">
-				<span className="text-sm font-medium uppercase tracking-wider text-accent">
-					My portfolio
-				</span>
+			<h2 className="font-heading text-5xl font-extrabold tracking-[-0.04em] text-foreground md:text-7xl">
+				Things I built
+			</h2>
 
-				<h2 className="mt-4 text-3xl md:text-4xl font-bold leading-tight text-foreground">
-					Featured Projects
-				</h2>
+			{featured && (
+				<article className="mt-10 flex flex-col overflow-hidden rounded-[28px] border-2 border-ink bg-surface shadow-brutal-lg md:flex-row">
+					<div className="flex flex-1 flex-col gap-4 p-8 md:p-10">
+						<span className="w-fit rounded-full border-2 border-ink bg-mint px-3 py-1 text-xs font-bold tracking-wide text-foreground">
+							● LIVE · COMMERCIAL
+						</span>
 
-				<p className="mx-auto mt-4 max-w-xl text-base text-muted sm:text-lg">
-					A mix of personal projects and client work, spanning AI,
-					full-stack apps, and production websites.
-				</p>
-			</div>
+						<h3 className="font-heading text-4xl font-extrabold tracking-[-0.035em] text-foreground md:text-5xl">
+							{featured.title}
+						</h3>
 
-			<div className="mt-10 grid grid-cols-1 gap-6 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
-				{projects.map((project) => (
-					<div
+						<p className="text-lg leading-relaxed text-foreground">
+							{featured.description}
+						</p>
+
+						<p className="font-bold text-foreground">
+							{featured.tech}
+						</p>
+
+						{featured.liveUrl && (
+							<a
+								href={featured.liveUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								className={`mt-2 w-fit rounded-xl border-2 border-ink bg-yellow px-5 py-3 font-bold text-[#111111] ${press}`}
+							>
+								Visit {new URL(featured.liveUrl).hostname} ↗
+							</a>
+						)}
+					</div>
+
+					<div className="relative aspect-16/10 border-t-2 border-ink md:aspect-auto md:min-h-80 md:w-1/2 md:border-l-2 md:border-t-0">
+						<Image
+							src={featured.image}
+							alt={`${featured.title} website screenshot`}
+							fill
+							className="object-cover object-top"
+							sizes="(max-width: 768px) 100vw, 50vw"
+						/>
+					</div>
+				</article>
+			)}
+
+			<div className="mt-8 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+				{rest.map((project) => (
+					<article
 						key={project.title}
-						className="flex h-full flex-col rounded-2xl border border-border p-4 shadow-sm transition
-						hover:-translate-y-1 hover:border-accent hover:shadow-lg"
+						className={`flex flex-col rounded-3xl border-2 border-ink p-3.5 shadow-brutal ${cardBg[project.tag]}`}
 					>
-						<div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-muted-bg">
+						<div className="relative aspect-16/10 overflow-hidden rounded-2xl border-2 border-ink">
 							<Image
 								src={project.image}
-								alt={project.title}
+								alt={`${project.title} screenshot`}
 								fill
-								className="object-cover"
+								className="object-cover object-top"
 								sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
 							/>
 						</div>
 
-						<span className="mt-4 text-sm font-medium text-accent">
-							{project.tech}
-						</span>
-
-						<h3 className="mt-1 text-lg font-semibold text-foreground">
-							{project.title}
-						</h3>
-
-						<p className="mt-2 text-sm text-muted">
-							{project.description}
-						</p>
-
-						<div className="mt-auto flex flex-wrap gap-3 pt-4">
-							{project.githubUrl && (
-								<a
-									href={project.githubUrl}
-									target="_blank"
-									rel="noopener noreferrer"
-									className={
-										project.liveUrl
-											? "rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground transition hover:bg-muted-bg"
-											: "rounded-full bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-hover"
-									}
-								>
-									Github code
-								</a>
-							)}
-
-							{project.commercial && !project.githubUrl && (
-								<span
-									aria-disabled="true"
-									className="cursor-not-allowed rounded-full border border-border px-4 py-2 text-sm font-medium text-muted"
-								>
-									Commercial Project
+						<div className="flex flex-1 flex-col gap-2.5 px-2 pb-2 pt-4">
+							<div className="flex items-center justify-between gap-3">
+								<h3 className="font-heading text-2xl font-extrabold tracking-[-0.02em] text-foreground">
+									{project.title}
+								</h3>
+								<span className="shrink-0 rounded-full border-2 border-ink bg-surface px-2.5 py-0.5 text-xs font-bold text-foreground">
+									{project.tag}
 								</span>
-							)}
+							</div>
 
-							{project.liveUrl && (
-								<a
-									href={project.liveUrl}
-									target="_blank"
-									rel="noopener noreferrer"
-									className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-hover"
-								>
-									View Live
-								</a>
-							)}
+							<p className="text-foreground">
+								{project.description}
+							</p>
+
+							<p className="mt-auto pt-1.5 text-sm font-bold text-foreground">
+								{project.tech}
+							</p>
+
+							<ProjectLinks project={project} />
 						</div>
-					</div>
+					</article>
 				))}
 			</div>
 		</section>

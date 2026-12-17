@@ -1,62 +1,68 @@
 import { ArrowRight, Download } from "lucide-react";
-import Link from "next/link";
 import Image from "next/image";
+
+const press =
+	"shadow-brutal transition hover:translate-x-1 hover:translate-y-1 hover:shadow-none";
 
 export default function Hero() {
 	return (
-		<section
-			id="home"
-			className="relative overflow-hidden bg-linear-to-b from-accent/10 via-transparent to-transparent"
-		>
-			<div className="mx-auto flex max-w-3xl flex-col items-center justify-center px-6 py-16 text-center md:py-24">
-				<div className="relative h-35 w-35 shrink-0 overflow-hidden rounded-full border border-border sm:h-65 sm:w-65">
-					<Image
-						src="/avame.jpg"
-						alt="Olha"
-						fill
-						className="object-cover"
-						priority
-						sizes="(max-width: 640px) 140px, 180px"
-					/>
+		<section id="home">
+			<div className="mx-auto flex max-w-6xl flex-col items-center gap-14 px-6 py-16 md:flex-row md:px-8 md:py-24">
+				<div className="min-w-0 flex-1">
+					<span className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-mint px-4 py-1.5 text-sm font-bold text-foreground">
+						<span
+							className="h-2 w-2 rounded-full bg-foreground"
+							aria-hidden="true"
+						/>
+						Open to work · Ukraine / Bulgaria · Remote
+					</span>
+
+					<h1 className="mt-6 font-heading text-5xl font-extrabold leading-[0.95] tracking-[-0.04em] text-foreground sm:text-6xl lg:text-7xl xl:text-8xl">
+						Hi, I&apos;m Olha.
+						<br />I make the web{" "}
+						<span className="inline-block -rotate-2 rounded-2xl border-2 border-ink bg-yellow px-3 text-[#111111]">
+							work.
+						</span>
+					</h1>
+
+					<p className="mt-7 max-w-xl text-lg leading-relaxed text-foreground sm:text-xl">
+						Full-stack developer — React, Next.js, Django and local
+						AI. I build real things: one of them is a commercial
+						website running live right now.
+					</p>
+
+					<div className="mt-9 flex flex-wrap gap-4">
+						{/* Plain <a> for in-page anchors: always scrolls, even if the hash is already in the URL */}
+						<a
+							href="#contact"
+							className={`inline-flex items-center gap-2 rounded-2xl border-2 border-ink bg-accent px-6 py-3.5 font-bold text-white ${press}`}
+						>
+							Let&apos;s talk
+							<ArrowRight size={18} />
+						</a>
+
+						<a
+							href="/resume.pdf"
+							download="Olha-Yudina-Resume.pdf"
+							className={`inline-flex items-center gap-2 rounded-2xl border-2 border-ink bg-surface px-6 py-3.5 font-bold text-foreground ${press}`}
+						>
+							Resume
+							<Download size={18} />
+						</a>
+					</div>
 				</div>
 
-				<p className="mt-6 text-lg text-foreground md:mt-8">
-					Hi! I&apos;m Olha 👋
-				</p>
-
-				<h1 className="mt-3 font-semibold text-3xl md:text-4xl leading-tight text-foreground md:mt-4">
-					Software Engineer
-					<br />
-					Ukraine 🇺🇦 · Remote
-				</h1>
-
-				<p className="mt-4 max-w-xl text-base text-muted sm:text-lg md:mt-6">
-					I build modern web applications with React, Next.js, Django
-					and AI — skills I developed through hands-on projects
-					alongside my degree in Software Engineering. I care about
-					clean, maintainable code and turning ideas into products
-					people actually enjoy using.
-				</p>
-
-				<div className="mt-6 flex flex-wrap items-center justify-center gap-4 md:mt-10">
-					<Link
-						href="#contact"
-						className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-white 
-						transition hover:bg-accent-hover"
-					>
-						Contact me
-						<ArrowRight size={18} />
-					</Link>
-
-					<a
-						href="/resume.pdf"
-						download
-						className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 font-medium 
-						text-foreground transition hover:bg-muted-bg"
-					>
-						My Resume
-						<Download size={18} />
-					</a>
+				<div className="w-full max-w-65 shrink-0 sm:max-w-xs md:w-80 md:max-w-none lg:w-96">
+					<div className="relative aspect-4/5 rotate-2 overflow-hidden rounded-3xl border-2 border-ink bg-yellow shadow-[10px_10px_0_var(--accent)]">
+						<Image
+							src="/avame.jpg"
+							alt="Olha Yudina"
+							fill
+							preload
+							className="object-cover"
+							sizes="(max-width: 768px) 260px, 384px"
+						/>
+					</div>
 				</div>
 			</div>
 		</section>

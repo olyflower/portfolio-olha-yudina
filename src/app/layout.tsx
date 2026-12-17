@@ -1,30 +1,29 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 
-import { ThemeProvider } from "@/context/ThemeProvider";
 import "./globals.css";
 
-const geistSans = Geist({
-	variable: "--font-geist-sans",
+const bricolage = Bricolage_Grotesque({
+	variable: "--font-bricolage",
 	subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-	variable: "--font-geist-mono",
+const dmSans = DM_Sans({
+	variable: "--font-dm-sans",
 	subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-	title: "Olha Yudina — Software Engineer",
+	title: "Olha Yudina — Software Engineer | Full-Stack Developer",
 	description:
-		"Software Engineer specializing in React, Next.js, Django and AI — building full-stack web applications with clean, maintainable code.",
+		"Full-stack developer working with React, Next.js, Django and local AI. Portfolio of commercial and personal projects.",
 	other: {
 		google: "notranslate",
 	},
 };
 
 export const viewport = {
-	themeColor: "#4F46E5",
+	themeColor: "#FFF8E7",
 };
 
 export default function RootLayout({
@@ -36,12 +35,9 @@ export default function RootLayout({
 		<html
 			lang="en"
 			translate="no"
-			className={`${geistSans.variable} ${geistMono.variable}`}
-			suppressHydrationWarning
+			className={`${bricolage.variable} ${dmSans.variable}`}
 		>
-			<body>
-				<ThemeProvider>{children}</ThemeProvider>
-			</body>
+			<body>{children}</body>
 		</html>
 	);
 }

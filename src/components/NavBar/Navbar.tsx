@@ -3,12 +3,16 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Menu } from "lucide-react";
-import { navLinks } from "./nav-links";
+import { contactLink, navLinks } from "./nav-links";
 import MobileMenu from "./MobileMenu";
-import ThemeToggle from "@/components/ThemeToggle";
 import { useActiveSection } from "./useActiveSection";
 
-const sectionIds = navLinks.map((link) => link.href.replace("#", ""));
+const sectionIds = [...navLinks, contactLink].map((link) =>
+	link.href.replace("#", ""),
+);
+
+const press =
+	"shadow-brutal-sm transition hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none";
 
 export default function Navbar() {
 	const [open, setOpen] = useState(false);
@@ -24,46 +28,52 @@ export default function Navbar() {
 
 	return (
 		<header
-			className={`sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur transition-shadow duration-200 ${
-				scrolled ? "shadow-sm bg-background/95" : ""
+			className={`sticky top-0 z-50 border-b-2 bg-background/95 backdrop-blur transition-colors duration-200 ${
+				scrolled ? "border-ink" : "border-transparent"
 			}`}
 		>
-			<div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+			<div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4 md:px-8">
 				<Link
 					href="/"
-					className="text-3xl font-bold text-accent transition-transform duration-200 hover:scale-105"
+					aria-label="Back to top"
+					className={`rounded-xl border-2 border-ink bg-yellow px-3.5 py-1 font-heading text-2xl font-extrabold text-[#111111] ${press}`}
 				>
 					OY
 				</Link>
 
-				<div className="hidden items-center gap-6 md:flex">
-					<nav className="flex items-center gap-10">
-						{navLinks.map((link, index) => {
-							const isActive = activeId === sectionIds[index];
-							return (
-								<Link
-									key={link.href}
-									href={link.href}
-									className={`border-b-2 pb-1 transition-colors duration-200 hover:text-accent ${
-										isActive
-											? "border-accent text-accent"
-											: "border-transparent text-foreground"
-									}`}
-								>
-									{link.label}
-								</Link>
-							);
-						})}
-					</nav>
+				<nav className="hidden items-center gap-3 md:flex">
+					{navLinks.map((link) => {
+						const isActive =
+							activeId === link.href.replace("#", "");
+						return (
+							<Link
+								key={link.href}
+								href={link.href}
+								className={`rounded-full border-2 border-ink px-5 py-2 text-sm font-bold ${press} ${
+									isActive
+										? "bg-yellow text-[#111111]"
+										: "bg-surface text-foreground"
+								}`}
+							>
+								{link.label}
+							</Link>
+						);
+					})}
 
-					<ThemeToggle />
-				</div>
+					<Link
+						href={contactLink.href}
+						className={`rounded-full border-2 border-ink bg-accent px-5 py-2 text-sm font-bold text-white ${press}`}
+					>
+						{contactLink.label}
+					</Link>
+				</nav>
 
 				<button
 					onClick={() => setOpen(true)}
-					className="text-foreground md:hidden"
+					aria-label="Open menu"
+					className={`flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-surface text-foreground md:hidden ${press}`}
 				>
-					<Menu size={28} />
+					<Menu size={22} />
 				</button>
 			</div>
 

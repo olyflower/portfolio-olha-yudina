@@ -4,7 +4,6 @@ import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import Navbar from "@/components/NavBar/Navbar";
 import Projects from "@/components/Projects";
-import Services from "@/components/Services";
 import Reveal from "@/components/Reveal";
 
 export default function Home() {
@@ -16,15 +15,11 @@ export default function Home() {
 				<Hero />
 
 				<Reveal>
-					<About />
-				</Reveal>
-
-				<Reveal>
 					<Projects />
 				</Reveal>
 
 				<Reveal>
-					<Services />
+					<About />
 				</Reveal>
 
 				<Reveal>

@@ -1,51 +1,46 @@
 @import "tailwindcss";
 
 :root {
-	--background: #fafaf8;
-	--foreground: #18181b;
+	--background: #fff8e7;
+	--foreground: #111111;
+	--muted: #55524a;
+	--surface: #ffffff;
 
-	--muted: #71717a;
-	--muted-bg: #f1f1ef;
+	/* Lines and hard shadows */
+	--ink: #111111;
 
-	--accent: #4f46e5;
-	--accent-hover: #4338ca;
+	--accent: #2d5bff;
+	--accent-hover: #1d4ed8;
 
-	--border: #e4e4e7;
-
-	--tech-django: #092e20;
-	--tech-prisma: #2d3748;
-}
-
-.dark {
-	--background: #16161a;
-	--foreground: #e5e5e5;
-
-	--muted: #a1a1aa;
-	--muted-bg: #202024;
-
-	--accent: #818cf8;
-	--accent-hover: #6366f1;
-
-	--border: #3f3f46;
-
-	--tech-django: #4ade80;
-	--tech-prisma: #94a3b8;
+	/* Block colors */
+	--yellow: #ffd43b;
+	--mint: #b7f5c8;
+	--sky: #dce6ff;
+	--peach: #ffe7c2;
 }
 
 @theme inline {
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
-
 	--color-muted: var(--muted);
-	--color-muted-bg: var(--muted-bg);
+	--color-surface: var(--surface);
+	--color-ink: var(--ink);
 
 	--color-accent: var(--accent);
 	--color-accent-hover: var(--accent-hover);
 
-	--color-border: var(--border);
+	--color-yellow: var(--yellow);
+	--color-mint: var(--mint);
+	--color-sky: var(--sky);
+	--color-peach: var(--peach);
 
-	--font-sans: var(--font-geist-sans);
-	--font-mono: var(--font-geist-mono);
+	--font-sans: var(--font-dm-sans);
+	--font-heading: var(--font-bricolage);
+
+	/* Hard offset shadows: shadow-brutal-sm / shadow-brutal / shadow-brutal-lg */
+	--shadow-brutal-sm: 3px 3px 0 var(--ink);
+	--shadow-brutal: 6px 6px 0 var(--ink);
+	--shadow-brutal-lg: 8px 8px 0 var(--ink);
 }
 
 *,
@@ -66,36 +61,4 @@ body {
 	transition:
 		background-color 0.2s ease,
 		color 0.2s ease;
-}
-
-@keyframes orbit-spin {
-	to {
-		transform: rotate(360deg);
-	}
-}
-
-@keyframes orbit-spin-reverse {
-	to {
-		transform: rotate(-360deg);
-	}
-}
-
-.orbit-ring {
-	animation: orbit-spin 30s linear infinite;
-}
-
-.orbit-icon {
-	animation: orbit-spin-reverse 30s linear infinite;
-}
-
-.orbit-group:hover .orbit-ring,
-.orbit-group:hover .orbit-icon {
-	animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.orbit-ring,
-	.orbit-icon {
-		animation: none;
-	}
 }
