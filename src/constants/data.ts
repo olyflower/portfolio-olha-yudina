@@ -27,7 +27,7 @@ export const projects: Project[] = [
 		title: "Adaptive Travel Guide",
 		tech: "Django · DRF · React · TypeScript · pgvector",
 		description:
-			"Full-stack travel platform with AI recommendations (Sentence Transformers + pgvector), JWT and Google OAuth sign-in, and UA/EN interface.",
+			"Full-stack travel platform that recommends places by semantic search (Sentence Transformers + pgvector) and builds trip plans with a route on the map. Google sign-in, UA/EN interface, dark theme.",
 		image: "/projects/adaptive-travel-guide.webp",
 		liveUrl: "https://adaptive-travel-guide.vercel.app",
 		githubUrl: "https://github.com/olyflower/adaptive-travel-guide",
