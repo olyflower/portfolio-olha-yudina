@@ -67,8 +67,8 @@ export const projects: Project[] = [
 		title: "Music Space",
 		tech: "Vue · TypeScript · Django",
 		description:
-			"Music discovery app with Spotify integration, search, favourites and authentication.",
-		image: "/projects/music-space.png",
+			"App for finding tracks on Spotify and saving favorites. Google sign-in, JWT in httpOnly cookies, server-side caching and backend tests.",
+		image: "/projects/music-space.webp",
 		liveUrl: null,
 		githubUrl: "https://github.com/olyflower/music-space-v2",
 		tag: "Learning",
