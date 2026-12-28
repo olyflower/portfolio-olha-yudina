@@ -57,8 +57,8 @@ export const projects: Project[] = [
 		title: "Talon Run Club",
 		tech: "Next.js",
 		description:
-			"Website for a running club — bold dark design, mobile-first.",
-		image: "/projects/talon-run-club.png",
+			"Website for a running club in three languages (EN/UK/BG), with a training schedule, events and a map. Bold dark design, mobile-first.",
+		image: "/projects/talon-run-club.webp",
 		liveUrl: "https://talon-run-club.vercel.app",
 		githubUrl: "https://github.com/olyflower/talon-run-club",
 		tag: "Learning",
