@@ -1,6 +1,6 @@
 const experience = [
 	{
-		period: "Sep 2025 — Feb 2026",
+		period: "Sep 2025 — Present",
 		title: "Freelance · Akkarga Plus",
 		text: "Built and deployed a website for a local business — frontend and backend. Live at akkarga.com.ua.",
 	},
