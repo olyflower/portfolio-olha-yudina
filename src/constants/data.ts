@@ -45,9 +45,9 @@ export const projects: Project[] = [
 	},
 	{
 		title: "Coffee Recipes",
-		tech: "Next.js · TypeScript · Prisma · PostgreSQL",
+		tech: "Next.js · TypeScript · Prisma · PostgreSQL · AWS S3",
 		description:
-			"Recipe app with Google sign-in, full CRUD, role-based access for admins, S3 image uploads and dark/light mode.",
+			"Recipe app that shows what each coffee drink is made of, layer by layer. Google sign-in, favorites, admin panel, photo uploads checked by file content, unit tests and dark theme.",
 		image: "/projects/coffee-recipes.webp",
 		liveUrl: "https://coffee-recipes-nextjs.vercel.app",
 		githubUrl: "https://github.com/olyflower/coffee-recipes-nextjs",
